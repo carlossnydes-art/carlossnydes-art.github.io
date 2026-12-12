@@ -1,116 +1,344 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10100f">
-<title>SOLO DESTINATIONS — Discover More</title>
+<title>SOLO DESTINATIONS | Discover More</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--ink:#11110f;--muted:#77766f;--gold:#c6a45b;--cream:#f7f4ed;--paper:#fffefa;--line:#e9e4d8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:inherit;text-decoration:none}.topbar{background:#10100f;color:#f8f5ed;padding:13px 5.5%;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em}.topbar span:last-child{color:#d7bd82}
-header{background:#fffefa;display:flex;align-items:center;justify-content:space-between;padding:20px 5.5%;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:.08em}.brand b{color:var(--gold);font-weight:500}.brand small{display:block;font:9px Inter, sans-serif;letter-spacing:.28em;color:var(--muted);margin-top:4px}
-nav{display:flex;gap:25px;font-size:13px;color:#4c4a44}nav a:hover{color:#a17e36}.nav-cta{border:1px solid var(--gold);padding:10px 15px;border-radius:2px}
-.hero{min-height:490px;background:linear-gradient(90deg,rgba(10,12,11,.83),rgba(10,12,11,.25)),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;padding:75px 7%;color:white}
-.hero-inner{max-width:680px}.eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#e1c785}.hero h1{font:clamp(42px,7vw,76px)/.99 Georgia,serif;font-weight:400;margin:18px 0}.hero p{max-width:510px;color:#e8e5dd;line-height:1.7;font-size:15px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;border:0;padding:14px 20px;background:var(--gold);color:#17150f;font-weight:700;font-size:12px;letter-spacing:.08em;cursor:pointer}.btn-outline{background:transparent;color:white;border:1px solid #d8c18d}
-.search-wrap{max-width:1100px;margin:-42px auto 0;position:relative;padding:0 22px}.search-panel{background:#fffefa;box-shadow:0 15px 45px #17150f18;padding:23px;border:1px solid var(--line)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tab{background:#f2efe7;border:1px solid transparent;padding:10px 15px;font-size:12px;cursor:pointer;color:#555148}.tab.active{background:#171714;color:#f8f5ed;border-color:var(--gold)}
-.fields{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px}.field label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}.field input,.field select{width:100%;min-height:45px;border:1px solid var(--line);background:#fffefa;padding:10px;font:14px inherit;color:var(--ink);border-radius:0}
-.search-note{font-size:11px;color:var(--muted);margin:13px 0 0}
-section.content{padding:75px 6% 25px;max-width:1300px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}.kicker{font-size:10px;letter-spacing:.22em;color:#9a7837;text-transform:uppercase}.section-head h2{font:36px Georgia,serif;font-weight:400;margin:8px 0 0}.section-head p{color:var(--muted);font-size:13px;max-width:380px;line-height:1.6}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--paper);border:1px solid var(--line);overflow:hidden}.card img{width:100%;height:205px;object-fit:cover;display:block}.card-body{padding:17px}.tag{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#9a7837}.card h3{font:23px Georgia,serif;font-weight:400;margin:8px 0}.card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px}.card-foot{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font-size:11px;color:#5e5a50}.empty{padding:28px;background:#fffefa;border:1px solid var(--line);color:var(--muted);grid-column:1/-1}
-.feature-band{margin:55px 0;background:#171714;color:#f8f5ed;padding:50px 7%;display:grid;grid-template-columns:1.2fr 1fr;gap:35px;align-items:center}.feature-band h2{font:38px Georgia,serif;font-weight:400;margin:10px 0}.feature-band p{color:#c7c2b6;line-height:1.7;font-size:13px}.feature-points{display:grid;grid-template-columns:1fr 1fr;gap:18px}.point{border-left:1px solid var(--gold);padding-left:13px}.point b{display:block;color:#e4cb91;font:18px Georgia,serif;margin-bottom:5px}.point span{font-size:11px;color:#c7c2b6;line-height:1.5}
-footer{background:#10100f;color:#f8f5ed;padding:35px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px}footer p{color:#aaa69c;max-width:420px;line-height:1.6}.disclaimer{font-size:10px;color:#9d998e;margin-top:20px}
-@media(max-width:760px){header{padding:16px 5%;}nav{gap:12px}nav a:not(.nav-cta){display:none}.hero{min-height:440px;padding:60px 7%}.fields{grid-template-columns:1fr 1fr}.fields .field:first-child{grid-column:1/-1}.fields .btn{grid-column:1/-1}.cards{grid-template-columns:1fr}.card img{height:220px}.section-head{display:block}.feature-band{grid-template-columns:1fr;padding:38px 7%}.search-wrap{margin-top:-28px}.brand{font-size:21px}}
+:root{--gold:#c6a45b;--black:#10100f;--cream:#f7f4ed;--paper:#fffefa;--muted:#77766f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--black);font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.top{background:var(--black);color:white;padding:12px 6%;display:flex;justify-content:space-between;font-size:11px;letter-spacing:2px}
+header{background:var(--paper);padding:19px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e9e4d8;position:sticky;top:0;z-index:1000}
+.brand{font:24px Georgia,serif;letter-spacing:2px}
+.brand b{color:var(--gold);font-weight:normal}
+.brand small{display:block;font:9px Arial;letter-spacing:4px;color:var(--muted);margin-top:5px}
+nav{display:flex;gap:20px;font-size:12px}
+nav a:hover{color:var(--gold)}
+.hero{min-height:440px;padding:75px 7%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#10100fdd,#10100f33),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-inner{max-width:680px}
+.eyebrow{color:#e2c889;letter-spacing:4px;font-size:11px}
+h1{font:clamp(43px,7vw,76px)/1 Georgia,serif;font-weight:normal;margin:20px 0}
+.hero p{line-height:1.8;color:#eee;max-width:520px}
+.btn{border:0;background:var(--gold);padding:14px 20px;color:#17150f;font-weight:bold;cursor:pointer}
+.search{max-width:1100px;margin:-35px auto 0;padding:0 18px;position:relative}
+.panel{background:var(--paper);padding:25px;box-shadow:0 12px 40px #0002}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid #ddd6c6;background:#f2efe7;padding:11px 15px;cursor:pointer}
+.tab.active{background:var(--black);color:white;border-color:var(--gold)}
+.fields{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px}
+label{display:block;font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:8px}
+input,select{width:100%;padding:13px;border:1px solid #ddd6c6;background:white;min-height:46px;font-size:14px}
+.note{font-size:11px;color:var(--muted);line-height:1.6}
+section.content{max-width:1250px;margin:auto;padding:65px 6%}
+.kicker{color:#9a7837;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+h2{font:36px Georgia,serif;font-weight:normal;margin:10px 0}
+#status{margin:20px 0;color:#675b40;font-size:13px;line-height:1.6}
+#results{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid #e9e4d8;overflow:hidden}
+.card img{width:100%;height:175px;object-fit:cover;background:#e9e4d8}
+.card-body{padding:17px}
+.tag{font-size:10px;letter-spacing:2px;color:#987737;text-transform:uppercase}
+.card h3{font:22px Georgia,serif;font-weight:normal;margin:10px 0}
+.card p{font-size:12px;color:var(--muted);line-height:1.7}
+.card a{display:inline-block;color:#8b692e;font-size:12px;margin-top:10px;text-decoration:underline}
+#map{height:350px;width:100%;border:1px solid #ddd6c6;margin-top:25px;z-index:1}
+.empty{background:white;padding:25px;grid-column:1/-1;line-height:1.7}
+.feature{background:var(--black);color:white;padding:48px 7%;margin:35px 0}
+.feature p{color:#c7c2b6;line-height:1.8}
+.flightbox{background:#fffefa;color:#171714;padding:25px;margin-top:20px}
+.flightbox a{display:inline-block;margin-top:10px;background:var(--gold);padding:13px 18px;font-size:12px;font-weight:bold}
+footer{background:var(--black);color:white;padding:35px 6%;font-size:12px;line-height:1.8}
+footer p{color:#aaa69c}
+@media(max-width:760px){
+ header{padding:15px 5%}nav{gap:10px}nav a:not(:last-child){display:none}
+ .hero{min-height:400px;padding:55px 7%}
+ .fields{grid-template-columns:1fr 1fr}
+ .fields .field:first-child,.fields button{grid-column:1/-1}
+ #results{grid-template-columns:1fr}
+ .search{margin-top:-25px}
+ h2{font-size:30px}
+}
 </style>
 </head>
 <body>
-<div class="topbar"><span>SOLO 7 FIGURE MEDIA PRESENTS</span><span>DISCOVER MORE. TRAVEL BETTER.</span></div>
+
+<div class="top">
+<span>SOLO 7 FIGURE MEDIA</span>
+<span>DISCOVER MORE. TRAVEL BETTER.</span>
+</div>
+
 <header>
-  <a class="brand" href="#">SOLO <b>DESTINATIONS</b><small>THE WORLD, WITHIN REACH</small></a>
-  <nav><a href="#discover">Discover</a><a href="#flights">Flights</a><a href="#hospitality">Hospitality</a><a class="nav-cta" href="#search">Plan a trip</a></nav>
+<a class="brand" href="#">SOLO <b>DESTINATIONS</b>
+<small>THE WORLD, WITHIN REACH</small></a>
+<nav>
+<a href="#search">Discover</a>
+<a href="#flights">Flights</a>
+<a href="#hospitality">Hospitality</a>
+</nav>
 </header>
+
 <main>
 <section class="hero">
- <div class="hero-inner">
-  <div class="eyebrow">A new way to explore the world</div>
-  <h1>Find your place<br>in the world.</h1>
-  <p>Discover remarkable restaurants, hotels and lodges. Explore flight options. Shape a journey around your destination, your taste and your budget.</p>
-  <div class="hero-actions"><a class="btn" href="#search">START EXPLORING</a><a class="btn btn-outline" href="#discover">EXPLORE DESTINATIONS</a></div>
- </div>
-</section>
-<div class="search-wrap" id="search">
- <div class="search-panel">
-  <div class="tabs" role="tablist">
-   <button class="tab active" data-kind="all">Explore all</button><button class="tab" data-kind="restaurant">Restaurants</button><button class="tab" data-kind="stay">Hotels & lodges</button><button class="tab" data-kind="flight">Flights</button>
-  </div>
-  <form id="finder">
-   <div class="fields">
-    <div class="field"><label for="destination">Where do you want to go?</label><input id="destination" placeholder="City, region or country" autocomplete="off"></div>
-    <div class="field"><label for="budget">Your budget (optional)</label><input id="budget" type="number" min="0" placeholder="e.g. 2500"></div>
-    <div class="field"><label for="currency">Currency</label><select id="currency"><option>ZAR</option><option>USD</option><option>EUR</option><option>GBP</option></select></div>
-    <button class="btn" type="submit">FIND OPTIONS</button>
-   </div>
-  </form>
-  <p class="search-note">Prototype search uses sample listings only. Live inventory, prices and bookings will be connected through travel partners.</p>
- </div>
+<div class="hero-inner">
+<div class="eyebrow">A NEW WAY TO EXPLORE THE WORLD</div>
+<h1>Find your place<br>in the world.</h1>
+<p>Discover remarkable restaurants, hotels and lodges. Explore destinations and plan journeys around your taste and budget.</p>
+<a class="btn" href="#search">START EXPLORING</a>
 </div>
+</section>
+
+<div class="search" id="search">
+<div class="panel">
+<div class="tabs">
+<button class="tab active" data-kind="all">Explore all</button>
+<button class="tab" data-kind="restaurant">Restaurants</button>
+<button class="tab" data-kind="stay">Hotels & lodges</button>
+<button class="tab" data-kind="flight">Flights</button>
+</div>
+
+<form id="finder">
+<div class="fields">
+<div class="field">
+<label for="destination">DESTINATION</label>
+<input id="destination" placeholder="City, region or country" required>
+</div>
+<div class="field">
+<label for="budget">YOUR BUDGET</label>
+<input id="budget" type="number" min="0" placeholder="Optional">
+</div>
+<div class="field">
+<label for="currency">CURRENCY</label>
+<select id="currency">
+<option value="ZAR">ZAR</option>
+<option value="USD">USD</option>
+<option value="EUR">EUR</option>
+<option value="GBP">GBP</option>
+</select>
+</div>
+<button class="btn" id="submitBtn" type="submit">FIND OPTIONS</button>
+</div>
+</form>
+<p class="note">Discover real mapped places. Prices and booking availability must be confirmed with individual providers.</p>
+</div>
+</div>
+
 <section class="content" id="discover">
- <div class="section-head"><div><div class="kicker">Curated inspiration</div><h2>Discover somewhere extraordinary.</h2></div><p>From memorable meals to beautiful stays, start with a place that feels right.</p></div>
- <div class="cards" id="results">
-  <article class="card" data-kind="restaurant" data-place="cape town south africa">
-   <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Elegant restaurant dining room">
-   <div class="card-body"><div class="tag">Restaurant · Cape Town, South Africa</div><h3>Dining worth travelling for</h3><p>Explore distinctive dining rooms, local flavours and memorable tables.</p><div class="card-foot"><span>Sample discovery card</span><span>Explore dining →</span></div></div>
-  </article>
-  <article class="card" data-kind="stay" data-place="cape town south africa">
-   <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80" alt="Luxury hotel pool">
-   <div class="card-body"><div class="tag">Hotel · Cape Town, South Africa</div><h3>Stay somewhere special</h3><p>Compare stays by location, comfort, facilities and the price that suits you.</p><div class="card-foot"><span>Sample discovery card</span><span>Explore stays →</span></div></div>
-  </article>
-  <article class="card" data-kind="stay" data-place="kruger mpumalanga south africa">
-   <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=80" alt="Safari lodge in a natural landscape">
-   <div class="card-body"><div class="tag">Lodge · Kruger region, South Africa</div><h3>Closer to the wild</h3><p>Find a lodge for a restorative escape, a safari or a special occasion.</p><div class="card-foot"><span>Sample discovery card</span><span>Explore lodges →</span></div></div>
-  </article>
- </div>
+<div class="kicker">GLOBAL DISCOVERY</div>
+<h2>Discover somewhere extraordinary.</h2>
+<p class="note">Explore real restaurants, hotels and lodges around your chosen destination.</p>
+<div id="status">Your next adventure starts with a destination search.</div>
+<div id="results"></div>
+<div id="map"></div>
+<p class="note">Map and place information © OpenStreetMap contributors.</p>
 </section>
-<section class="feature-band" id="flights">
- <div><div class="kicker">Your journey starts here</div><h2>Flights, stays and dining. Connected.</h2><p>SOLO DESTINATIONS is designed to bring the pieces of a trip together. Flight search and comparison will be powered by travel partners, with direct booking enabled wherever a supported partner allows it.</p><a class="btn" href="#search">PLAN YOUR JOURNEY</a></div>
- <div class="feature-points">
-  <div class="point"><b>Global reach</b><span>Discover destinations across countries and continents.</span></div>
-  <div class="point"><b>Budget aware</b><span>Find options that fit the amount you want to spend.</span></div>
-  <div class="point"><b>One discovery hub</b><span>Restaurants, hotels and lodges in one experience.</span></div>
-  <div class="point"><b>Partner bookings</b><span>Compare first, then book through supported providers.</span></div>
- </div>
+
+<section class="feature" id="flights">
+<div class="kicker">YOUR JOURNEY STARTS HERE</div>
+<h2>Flights, stays and dining. Connected.</h2>
+<p>Search destinations, discover hospitality and explore flight options through travel search partners.</p>
+<div class="flightbox">
+<h3>Find your next flight</h3>
+<p>Enter your departure and arrival cities to explore available flight searches.</p>
+<input id="origin" placeholder="Flying from (city or airport)">
+<br><br>
+<input id="arrival" placeholder="Flying to (city or airport)">
+<br><br>
+<button class="btn" onclick="searchFlights()">EXPLORE FLIGHTS</button>
+</div>
 </section>
+
 <section class="content" id="hospitality">
- <div class="section-head"><div><div class="kicker">For hospitality partners</div><h2>Be discovered by the world.</h2></div><p>A future partner space for restaurants, hotels and lodges to showcase their offering to travellers.</p></div>
- <div class="feature-points" style="background:#fffefa;padding:24px;border:1px solid var(--line)">
-  <div class="point"><b>Showcase your venue</b><span>Photos, facilities, menus and key details.</span></div>
-  <div class="point"><b>Reach new guests</b><span>Connect with travellers searching by place and budget.</span></div>
- </div>
+<div class="kicker">HOSPITALITY PARTNERS</div>
+<h2>Be discovered by the world.</h2>
+<p>SOLO DESTINATIONS aims to connect restaurants, hotels and lodges with travellers worldwide.</p>
 </section>
 </main>
-<footer><div><div class="brand">SOLO <b>DESTINATIONS</b></div><p>Discover more. Travel better. A global hospitality and travel discovery platform by SOLO 7 FIGURE MEDIA.</p></div><div>© 2026 SOLO 7 FIGURE MEDIA<br><span class="disclaimer">Early prototype · Sample content only · Not a live booking service</span></div></footer>
+
+<footer>
+<div class="brand">SOLO <b>DESTINATIONS</b></div>
+<p>Discover more. Travel better.<br>A SOLO 7 FIGURE MEDIA platform.</p>
+© 2026 SOLO 7 FIGURE MEDIA
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 let selectedKind="all";
-const tabs=[...document.querySelectorAll(".tab")];
-tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.classList.remove("active"));t.classList.add("active");selectedKind=t.dataset.kind;}));
-document.getElementById("finder").addEventListener("submit",e=>{
- e.preventDefault();
- const place=document.getElementById("destination").value.trim().toLowerCase();
- const cards=[...document.querySelectorAll("#results .card")];
- let shown=0;
- cards.forEach(card=>{
-  const kindMatch=selectedKind==="all"||selectedKind==="flight" ? selectedKind!=="flight" : card.dataset.kind===selectedKind;
-  const placeMatch=!place||card.dataset.place.includes(place)||place.split(/\s+/).some(word=>word.length>2&&card.dataset.place.includes(word));
-  const match=kindMatch&&placeMatch;
-  card.style.display=match?"":"none";if(match)shown++;
- });
- let empty=document.querySelector(".empty");
- if(!shown){if(!empty){empty=document.createElement("div");empty.className="empty";document.getElementById("results").appendChild(empty);}empty.textContent=selectedKind==="flight"?"Flight search will be activated when flight partner connections are added. This prototype does not show live fares.":"No sample listings match that search. Live destination listings will be added through data partners.";}
- else if(empty)empty.remove();
- document.getElementById("discover").scrollIntoView({behavior:"smooth"});
+let map=null;
+let markers=null;
+
+document.querySelectorAll(".tab").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+selectedKind=button.dataset.kind;
+if(selectedKind==="flight"){
+document.getElementById("flights").scrollIntoView({behavior:"smooth"});
+}
 });
+});
+
+function setStatus(message){
+document.getElementById("status").textContent=message;
+}
+
+function makeMap(lat,lon){
+if(!map){
+map=L.map("map").setView([lat,lon],13);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+attribution:'&copy; OpenStreetMap contributors',
+maxZoom:19
+}).addTo(map);
+markers=L.layerGroup().addTo(map);
+}else{
+map.setView([lat,lon],13);
+markers.clearLayers();
+}
+}
+
+function addCard(place,lat,lon){
+const results=document.getElementById("results");
+const card=document.createElement("article");
+card.className="card";
+
+const body=document.createElement("div");
+body.className="card-body";
+
+const tag=document.createElement("div");
+tag.className="tag";
+tag.textContent=place.type;
+
+const heading=document.createElement("h3");
+heading.textContent=place.name;
+
+const description=document.createElement("p");
+description.textContent=place.address||"Address not supplied";
+
+const link=document.createElement("a");
+link.href="https://www.openstreetmap.org/?mlat="+lat+"&mlon="+lon+"#map=18/"+lat+"/"+lon;
+link.target="_blank";
+link.rel="noopener";
+link.textContent="View location →";
+
+body.append(tag,heading,description,link);
+card.appendChild(body);
+results.appendChild(card);
+
+L.marker([lat,lon]).addTo(markers)
+.bindPopup(place.name);
+}
+
+async function searchPlaces(destination){
+const status=document.getElementById("status");
+const results=document.getElementById("results");
+results.replaceChildren();
+
+setStatus("Finding your destination...");
+
+const geoResponse=await fetch(
+"https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="+encodeURIComponent(destination)
+);
+if(!geoResponse.ok)throw new Error("Destination lookup is temporarily unavailable.");
+
+const geo=await geoResponse.json();
+if(!geo.length)throw new Error("We couldn't find that destination. Try a city or country name.");
+
+const lat=Number(geo[0].lat);
+const lon=Number(geo[0].lon);
+makeMap(lat,lon);
+
+if(selectedKind==="flight"){
+document.getElementById("flights").scrollIntoView({behavior:"smooth"});
+return;
+}
+
+setStatus("Searching real-world places near "+destination+"...");
+
+const filters=[];
+if(selectedKind==="all"||selectedKind==="restaurant"){
+filters.push('node(around:7000,'+lat+','+lon+')["amenity"~"restaurant|cafe|fast_food|food_court"];');
+filters.push('way(around:7000,'+lat+','+lon+')["amenity"~"restaurant|cafe|fast_food|food_court"];');
+}
+if(selectedKind==="all"||selectedKind==="stay"){
+filters.push('node(around:7000,'+lat+','+lon+')["tourism"~"hotel|motel|guest_house|hostel|chalet|camp_site"];');
+filters.push('way(around:7000,'+lat+','+lon+')["tourism"~"hotel|motel|guest_house|hostel|chalet|camp_site"];');
+}
+
+const query="[out:json][timeout:25];("+filters.join("")+");out center tags 40;";
+const response=await fetch("https://overpass-api.de/api/interpreter",{
+method:"POST",
+body:query
+});
+if(!response.ok)throw new Error("The place discovery service is busy. Please try again shortly.");
+
+const data=await response.json();
+const places=data.elements||[];
+
+const budget=document.getElementById("budget").value;
+const currency=document.getElementById("currency").value;
+let count=0;
+
+places.forEach(place=>{
+const tags=place.tags||{};
+const name=tags.name;
+if(!name)return;
+
+const isRestaurant=!!tags.amenity;
+const type=isRestaurant?"Restaurant / dining":("Hotel / "+(tags.tourism||"lodging").replace("_"," "));
+if(selectedKind==="restaurant"&&!isRestaurant)return;
+if(selectedKind==="stay"&&isRestaurant)return;
+
+const pLat=Number(place.lat??place.center?.lat);
+const pLon=Number(place.lon??place.center?.lon);
+if(!Number.isFinite(pLat)||!Number.isFinite(pLon))return;
+
+const address=[tags["addr:street"],tags["addr:city"],tags["addr:country"]].filter(Boolean).join(", ");
+
+addCard({name,type,address},pLat,pLon);
+count++;
+});
+
+const budgetNote=budget?" Your stated budget is "+budget+" "+currency+"; live prices are not yet available for filtering.":"";
+if(!count){
+results.innerHTML='<div class="empty">No matching named places were returned for this area. Try a nearby city or another destination.</div>';
+setStatus("Search completed, but no matching places were found."+budgetNote);
+}else{
+setStatus("Found "+count+" mapped places near "+destination+"."+budgetNote);
+}
+}
+
+document.getElementById("finder").addEventListener("submit",async event=>{
+event.preventDefault();
+const destination=document.getElementById("destination").value.trim();
+if(!destination)return;
+
+if(selectedKind==="flight"){
+document.getElementById("flights").scrollIntoView({behavior:"smooth"});
+return;
+}
+
+try{
+await searchPlaces(destination);
+}catch(error){
+setStatus(error.message+" Please try again later.");
+}
+});
+
+function searchFlights(){
+const origin=document.getElementById("origin").value.trim();
+const arrival=document.getElementById("arrival").value.trim();
+if(!origin||!arrival){
+alert("Please enter both departure and arrival destinations.");
+return;
+}
+const url="https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+origin+" to "+arrival);
+window.open(url,"_blank","noopener");
+}
 </script>
 </body>
-</html>
+  </html>
+  
