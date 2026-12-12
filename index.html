@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10100f">
-<title>SOLO DESTINATIONS | Discover More</title>
+<meta name="description" content="Investor overview for SOLO DESTINATIONS, an early-stage travel discovery platform connecting destination exploration, hospitality and travel.">
+<title>SOLO DESTINATIONS | Investor Overview</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--gold:#c6a45b;--black:#10100f;--cream:#f7f4ed;--paper:#fffefa;--muted:#77766f}
@@ -25,6 +26,14 @@ nav a:hover{color:var(--gold)}
 h1{font:clamp(43px,7vw,76px)/1 Georgia,serif;font-weight:normal;margin:20px 0}
 .hero p{line-height:1.8;color:#eee;max-width:520px}
 .btn{border:0;background:var(--gold);padding:14px 20px;color:#17150f;font-weight:bold;cursor:pointer}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn-secondary{border:1px solid #ffffff99;padding:14px 20px;color:white;font-size:13px;font-weight:bold}
+.investor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.investor-card{background:var(--paper);border:1px solid #e9e4d8;padding:22px}
+.investor-card h3{font:22px Georgia,serif;font-weight:normal;margin:8px 0}
+.investor-card p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:0}
+.investor-note{margin-top:22px;padding:16px 18px;border-left:3px solid var(--gold);background:#f0ece2;color:#5e584b;font-size:12px;line-height:1.7}
+.partner-note{margin-top:12px}
 .search{max-width:1100px;margin:-35px auto 0;padding:0 18px;position:relative}
 .panel{background:var(--paper);padding:25px;box-shadow:0 12px 40px #0002}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
@@ -38,7 +47,7 @@ section.content{max-width:1250px;margin:auto;padding:65px 6%}
 .kicker{color:#9a7837;font-size:10px;letter-spacing:3px;text-transform:uppercase}
 h2{font:36px Georgia,serif;font-weight:normal;margin:10px 0}
 #status{margin:20px 0;color:#675b40;font-size:13px;line-height:1.6}
-#results{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#results,#searchResults{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--paper);border:1px solid #e9e4d8;overflow:hidden}
 .card img{width:100%;height:175px;object-fit:cover;background:#e9e4d8}
 .card-body{padding:17px}
@@ -55,11 +64,12 @@ h2{font:36px Georgia,serif;font-weight:normal;margin:10px 0}
 footer{background:var(--black);color:white;padding:35px 6%;font-size:12px;line-height:1.8}
 footer p{color:#aaa69c}
 @media(max-width:760px){
- header{padding:15px 5%}nav{gap:10px}nav a:not(:last-child){display:none}
+ header{padding:15px 5%;align-items:flex-start;gap:12px;flex-direction:column}nav{gap:10px;flex-wrap:wrap}nav a{font-size:11px}
  .hero{min-height:400px;padding:55px 7%}
  .fields{grid-template-columns:1fr 1fr}
  .fields .field:first-child,.fields button{grid-column:1/-1}
- #results{grid-template-columns:1fr}
+ #results,#searchResults{grid-template-columns:1fr}
+ .investor-grid{grid-template-columns:1fr}
  .search{margin-top:-25px}
  h2{font-size:30px}
 }
@@ -69,27 +79,61 @@ footer p{color:#aaa69c}
 
 <div class="top">
 <span>SOLO 7 FIGURE MEDIA</span>
-<span>DISCOVER MORE. TRAVEL BETTER.</span>
+<span>EARLY-STAGE TRAVEL DISCOVERY PLATFORM</span>
 </div>
 
 <header>
 <a class="brand" href="#">SOLO <b>DESTINATIONS</b>
 <small>THE WORLD, WITHIN REACH</small></a>
 <nav>
-<a href="#search">Discover</a>
-<a href="#flights">Flights</a>
-<a href="#hospitality">Hospitality</a>
+<a href="#opportunity">Opportunity</a>
+<a href="#platform">Platform</a>
+<a href="#business-model">Business model</a>
+<a href="#investor-contact">Investors</a>
 </nav>
 </header>
 
 <main>
 <section class="hero">
 <div class="hero-inner">
-<div class="eyebrow">A NEW WAY TO EXPLORE THE WORLD</div>
-<h1>Find your place<br>in the world.</h1>
-<p>Discover remarkable restaurants, hotels and lodges. Explore destinations and plan journeys around your taste and budget.</p>
-<a class="btn" href="#search">START EXPLORING</a>
+<div class="eyebrow">INVESTOR OVERVIEW · SOLO DESTINATIONS</div>
+<h1>One place to discover<br>the whole journey.</h1>
+<p>SOLO DESTINATIONS is an early-stage travel discovery platform bringing restaurants, stays and destination exploration into one experience.</p>
+<div class="hero-actions">
+<a class="btn" href="mailto:carlossnydes@gmail.com?subject=SOLO%20DESTINATIONS%20Investor%20Inquiry">DISCUSS THE OPPORTUNITY</a>
+<a class="btn-secondary" href="#platform">EXPLORE THE PLATFORM</a>
 </div>
+</div>
+</section>
+
+<section class="content" id="opportunity">
+<div class="kicker">THE OPPORTUNITY</div>
+<h2>Make destination discovery feel connected.</h2>
+<p class="note">Planning a trip can mean jumping between separate tools for places to eat, places to stay and the journey in between. SOLO DESTINATIONS is exploring a more connected starting point for travellers and hospitality businesses.</p>
+<div class="investor-grid">
+<article class="investor-card">
+<div class="tag">FOR TRAVELLERS</div>
+<h3>Discover around a destination</h3>
+<p>Enter a destination and browse mapped restaurants, hotels and lodges. Budget is noted by the prototype but does not filter results yet.</p>
+</article>
+<article class="investor-card">
+<div class="tag">FOR HOSPITALITY</div>
+<h3>Reach travellers in context</h3>
+<p>Create a potential discovery channel for independent and established hospitality businesses looking to be found by visitors.</p>
+</article>
+<article class="investor-card">
+<div class="tag">FOR THE PLATFORM</div>
+<h3>Build toward connected travel</h3>
+<p>Develop from discovery toward partner-enabled travel searches and useful connections between dining, stays and destinations.</p>
+</article>
+</div>
+</section>
+
+<section class="content" id="business-model" style="padding-top:0">
+<div class="kicker">BUSINESS MODEL PATHWAYS</div>
+<h2>Designed to grow with its partners.</h2>
+<p class="note">The first planned income stream is referral or affiliate revenue from travel partners, subject to program approval and tracked-link setup. Promoted hospitality listings and venue marketing are later possibilities, not current revenue.</p>
+<div class="investor-note"><strong>Current stage:</strong> Early prototype. Place discovery uses OpenStreetMap data. No affiliate links or commercial partner integrations are active yet; live pricing, bookings and flight inventory are not available on this site.</div>
 </section>
 
 <div class="search" id="search">
@@ -123,16 +167,47 @@ footer p{color:#aaa69c}
 <button class="btn" id="submitBtn" type="submit">FIND OPTIONS</button>
 </div>
 </form>
-<p class="note">Discover real mapped places. Prices and booking availability must be confirmed with individual providers.</p>
+<p class="note">Explore mapped places. Budget does not filter results yet; confirm prices and availability with providers.</p>
+<p class="note partner-note" id="partnerStatus">Affiliate booking links will be enabled after partner approval.</p>
 </div>
 </div>
 
 <section class="content" id="discover">
+<div id="platform"></div>
 <div class="kicker">GLOBAL DISCOVERY</div>
 <h2>Discover somewhere extraordinary.</h2>
 <p class="note">Explore real restaurants, hotels and lodges around your chosen destination.</p>
 <div id="status">Your next adventure starts with a destination search.</div>
-<div id="results"></div>
+<div id="results">
+<article class="card" data-kind="restaurant" data-place="cape town south africa">
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Elegant restaurant dining room" loading="lazy">
+<div class="card-body">
+<div class="tag">Restaurant - Cape Town, South Africa</div>
+<h3>Dining worth travelling for</h3>
+<p>Explore distinctive dining rooms, local flavours and memorable tables.</p>
+<a href="https://www.openstreetmap.org/search?query=Cape%20Town%20South%20Africa" target="_blank" rel="noopener">Explore dining -&gt;</a>
+</div>
+</article>
+<article class="card" data-kind="stay" data-place="cape town south africa" data-destination="Cape Town, South Africa">
+<img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80" alt="Luxury hotel pool" loading="lazy">
+<div class="card-body">
+<div class="tag">Hotel - Cape Town, South Africa</div>
+<h3>Stay somewhere special</h3>
+<p>Compare stays by location, comfort, facilities and the price that suits you.</p>
+<a href="https://www.openstreetmap.org/search?query=Cape%20Town%20South%20Africa" target="_blank" rel="noopener">Explore stays -&gt;</a>
+</div>
+</article>
+<article class="card" data-kind="stay" data-place="kruger mpumalanga south africa" data-destination="Kruger, South Africa">
+<img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=80" alt="Safari lodge in a natural landscape" loading="lazy">
+<div class="card-body">
+<div class="tag">Lodge - Kruger region, South Africa</div>
+<h3>Closer to the wild</h3>
+<p>Find a lodge for a restorative escape, a safari or a special occasion.</p>
+<a href="https://www.openstreetmap.org/search?query=Kruger%20South%20Africa" target="_blank" rel="noopener">Explore lodges -&gt;</a>
+</div>
+</article>
+</div>
+<div id="searchResults"></div>
 <div id="map"></div>
 <p class="note">Map and place information © OpenStreetMap contributors.</p>
 </section>
@@ -149,6 +224,7 @@ footer p{color:#aaa69c}
 <input id="arrival" placeholder="Flying to (city or airport)">
 <br><br>
 <button class="btn" onclick="searchFlights()">EXPLORE FLIGHTS</button>
+<p class="note">Flight search is not currently affiliate-tracked.</p>
 </div>
 </section>
 
@@ -156,6 +232,13 @@ footer p{color:#aaa69c}
 <div class="kicker">HOSPITALITY PARTNERS</div>
 <h2>Be discovered by the world.</h2>
 <p>SOLO DESTINATIONS aims to connect restaurants, hotels and lodges with travellers worldwide.</p>
+</section>
+
+<section class="feature" id="investor-contact">
+<div class="kicker">INVESTOR INQUIRIES</div>
+<h2>Help shape the next stage.</h2>
+<p>Interested in learning more about SOLO DESTINATIONS or discussing the opportunity?</p>
+<a class="btn" href="mailto:carlossnydes@gmail.com?subject=SOLO%20DESTINATIONS%20Investor%20Inquiry">CONTACT THE FOUNDER</a>
 </section>
 </main>
 
@@ -170,6 +253,12 @@ footer p{color:#aaa69c}
 let selectedKind="all";
 let map=null;
 let markers=null;
+
+// Add approved partner URLs here; use {destination}, {origin}, and {arrival} where supported.
+const PARTNER_LINK_TEMPLATES={
+stays:"",
+flights:""
+};
 
 document.querySelectorAll(".tab").forEach(button=>{
 button.addEventListener("click",()=>{
@@ -186,7 +275,47 @@ function setStatus(message){
 document.getElementById("status").textContent=message;
 }
 
+function getPartnerUrl(kind,values){
+const template=PARTNER_LINK_TEMPLATES[kind];
+if(!template)return null;
+
+const expanded=template.replace(/\{(destination|origin|arrival)\}/g,(token,key)=>
+encodeURIComponent(values[key]||""));
+try{
+const url=new URL(expanded);
+if(url.protocol!=="https:")throw new Error("Partner links must use HTTPS.");
+return url.href;
+}catch(error){
+console.error("Invalid "+kind+" affiliate URL:",error);
+document.getElementById("partnerStatus").textContent="A configured partner link is invalid. Check its URL and try again.";
+return null;
+}
+}
+
+function addPartnerLink(container,kind,values,label){
+const url=getPartnerUrl(kind,values);
+if(!url)return;
+const link=document.createElement("a");
+link.href=url;
+link.target="_blank";
+link.rel="sponsored noopener noreferrer";
+link.textContent=label;
+container.appendChild(link);
+}
+
+document.querySelectorAll('#results .card[data-kind="stay"]').forEach(card=>{
+addPartnerLink(
+card.querySelector(".card-body"),
+"stays",
+{destination:card.dataset.destination||card.dataset.place},
+"Search stays with our partner"
+);
+});
+
 function makeMap(lat,lon){
+if(typeof L==="undefined"){
+return;
+}
 if(!map){
 map=L.map("map").setView([lat,lon],13);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
@@ -201,9 +330,24 @@ markers.clearLayers();
 }
 
 function addCard(place,lat,lon){
-const results=document.getElementById("results");
+const results=document.getElementById("searchResults");
 const card=document.createElement("article");
 card.className="card";
+
+const image=document.createElement("img");
+const fallbackImage=place.type.toLowerCase().includes("hotel")||
+place.type.toLowerCase().includes("lodging")
+?"https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80";
+image.src=place.image||fallbackImage;
+image.alt=place.name;
+image.loading="lazy";
+image.addEventListener("error",()=>{
+if(!image.dataset.fallbackApplied){
+image.dataset.fallbackApplied="true";
+image.src=fallbackImage;
+}
+});
 
 const body=document.createElement("div");
 body.className="card-body";
@@ -225,26 +369,63 @@ link.rel="noopener";
 link.textContent="View location →";
 
 body.append(tag,heading,description,link);
-card.appendChild(body);
+card.append(image,body);
 results.appendChild(card);
 
-L.marker([lat,lon]).addTo(markers)
-.bindPopup(place.name);
+if(place.type.toLowerCase().includes("hotel")||place.type.toLowerCase().includes("lodging")){
+addPartnerLink(
+body,
+"stays",
+{destination:document.getElementById("destination").value.trim()},
+"Search stays with our partner"
+);
+}
+
+if(typeof L!=="undefined"&&markers){
+L.marker([lat,lon]).addTo(markers).bindPopup(place.name);
+}
+
+if(!place.image){
+findPlaceImage(place.name).then(imageUrl=>{
+if(imageUrl)image.src=imageUrl;
+});
+}
+}
+
+async function findPlaceImage(placeName){
+try{
+const query=encodeURIComponent(placeName+" "+document.getElementById("destination").value.trim());
+const response=await fetch(
+"https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+query+"&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*"
+);
+if(!response.ok)return null;
+const data=await response.json();
+const pages=data.query?.pages||{};
+const page=Object.values(pages)[0];
+return page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url||null;
+}catch(error){
+return null;
+}
 }
 
 async function searchPlaces(destination){
 const status=document.getElementById("status");
-const results=document.getElementById("results");
+const results=document.getElementById("searchResults");
 results.replaceChildren();
 
 setStatus("Finding your destination...");
 
+let geo=[];
+try{
 const geoResponse=await fetch(
-"https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="+encodeURIComponent(destination)
+"https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&q="+encodeURIComponent(destination),
+{headers:{Accept:"application/json","Accept-Language":"en"}}
 );
 if(!geoResponse.ok)throw new Error("Destination lookup is temporarily unavailable.");
-
-const geo=await geoResponse.json();
+geo=await geoResponse.json();
+}catch(error){
+throw new Error(error.message||"Destination lookup is temporarily unavailable.");
+}
 if(!geo.length)throw new Error("We couldn't find that destination. Try a city or country name.");
 
 const lat=Number(geo[0].lat);
@@ -262,25 +443,36 @@ const filters=[];
 if(selectedKind==="all"||selectedKind==="restaurant"){
 filters.push('node(around:7000,'+lat+','+lon+')["amenity"~"restaurant|cafe|fast_food|food_court"];');
 filters.push('way(around:7000,'+lat+','+lon+')["amenity"~"restaurant|cafe|fast_food|food_court"];');
+filters.push('relation(around:7000,'+lat+','+lon+')["amenity"~"restaurant|cafe|fast_food|food_court"];');
 }
 if(selectedKind==="all"||selectedKind==="stay"){
 filters.push('node(around:7000,'+lat+','+lon+')["tourism"~"hotel|motel|guest_house|hostel|chalet|camp_site"];');
 filters.push('way(around:7000,'+lat+','+lon+')["tourism"~"hotel|motel|guest_house|hostel|chalet|camp_site"];');
+filters.push('relation(around:7000,'+lat+','+lon+')["tourism"~"hotel|motel|guest_house|hostel|chalet|camp_site"];');
 }
 
-const query="[out:json][timeout:25];("+filters.join("")+");out center tags 40;";
-const response=await fetch("https://overpass-api.de/api/interpreter",{
-method:"POST",
-body:query
-});
-if(!response.ok)throw new Error("The place discovery service is busy. Please try again shortly.");
-
-const data=await response.json();
+const query="[out:json][timeout:30];("+filters.join("")+");out center tags 50;";
+let data=null;
+for(const endpoint of [
+"https://overpass-api.de/api/interpreter",
+"https://overpass.kumi.systems/api/interpreter"
+]){
+try{
+const response=await fetch(endpoint,{method:"POST",body:query});
+if(!response.ok)throw new Error("Place discovery endpoint returned "+response.status+".");
+data=await response.json();
+if(data)break;
+}catch(error){
+// Try the next endpoint if this one is unavailable.
+}
+}
+if(!data)throw new Error("The place discovery service is busy. Please try again shortly.");
 const places=data.elements||[];
 
 const budget=document.getElementById("budget").value;
 const currency=document.getElementById("currency").value;
 let count=0;
+const seen=new Set();
 
 places.forEach(place=>{
 const tags=place.tags||{};
@@ -296,9 +488,14 @@ const pLat=Number(place.lat??place.center?.lat);
 const pLon=Number(place.lon??place.center?.lon);
 if(!Number.isFinite(pLat)||!Number.isFinite(pLon))return;
 
-const address=[tags["addr:street"],tags["addr:city"],tags["addr:country"]].filter(Boolean).join(", ");
+const street=[tags["addr:housenumber"],tags["addr:street"]].filter(Boolean).join(" ");
+const address=[street,tags["addr:city"],tags["addr:postcode"],tags["addr:country"]].filter(Boolean).join(", ");
+const key=(place.type||"place")+":"+place.id;
+if(seen.has(key))return;
+seen.add(key);
 
-addCard({name,type,address},pLat,pLon);
+const suppliedImage=tags.image||tags["image:url"];
+addCard({name,type,address,image:suppliedImage},pLat,pLon);
 count++;
 });
 
@@ -336,7 +533,8 @@ alert("Please enter both departure and arrival destinations.");
 return;
 }
 const url="https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+origin+" to "+arrival);
-window.open(url,"_blank","noopener");
+const partnerUrl=getPartnerUrl("flights",{origin,arrival});
+window.open(partnerUrl||url,"_blank","noopener");
 }
 </script>
 </body>
